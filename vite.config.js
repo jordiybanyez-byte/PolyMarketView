@@ -10,6 +10,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
       },
+      '/polyrouter': {
+        target: 'https://api-v2.polyrouter.io',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/polyrouter/, ''),
+      },
     },
   },
 })

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useContext } from 'react';
 import { LocaleContext, t } from './utils/translations';
-import { safeJsonParse, matchCategory } from './utils/helpers';
+import { fetchMarkets as polyFetchMarkets, fetchTrades, getQueryForCategory, sortMarketsByVolume } from './utils/api';
 import { Header, Categories, Toolbar, MarketCard, MarketSkeleton, SearchBar, FeaturedMarket, BetModal } from './components';
 import { HomePage, ProfilePage } from './pages';
 import './App.css';
@@ -23,6 +23,7 @@ function AppInner({ toggleTheme, theme }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [sort, setSort] = useState('volume24hr');
+  const [filterStatus, setFilterStatus] = useState('active');
   const [cursor, setCursor] = useState(null);
   const [hasMore, setHasMore] = useState(true);
   const [category, setCategory] = useState('all');
@@ -30,7 +31,8 @@ function AppInner({ toggleTheme, theme }) {
   const [page, setPage] = useState('home');
   const [prevPage, setPrevPage] = useState('home');
   const [query, setQuery] = useState('');
-  const LIMIT = 20;
+  const [featuredTrades, setFeaturedTrades] = useState(null);
+  const LIMIT = 25;
 
   useEffect(() => {
     if (page !== 'profile') {
@@ -41,65 +43,67 @@ function AppInner({ toggleTheme, theme }) {
   const fetchMarkets = useCallback(async (nextCursor, sortBy, append) => {
     setLoading(true);
     setError(null);
+    setFeaturedTrades(null);
     try {
-      const params = new URLSearchParams({
-        closed: 'false',
-        limit: String(LIMIT),
-        order: sortBy,
-        ascending: 'false',
-      });
-      if (nextCursor) params.set('cursor', nextCursor);
-      const res = await fetch(`/api/markets/keyset?${params}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const parsed = (data.markets || []).map(m => {
-        const outcomes = safeJsonParse(m.outcomes, ['Yes', 'No']);
-        const outcomePrices = safeJsonParse(m.outcomePrices, ['0.5', '0.5']);
-        return { ...m, _outcomes: outcomes, _prices: outcomePrices };
-      });
+      const q = getQueryForCategory(category);
+      const params = {};
+      if (q) params.query = q;
+      if (nextCursor) params.cursor = nextCursor;
+      if (filterStatus === 'active') params.status = 'open';
+      else if (filterStatus === 'closed') params.status = 'resolved';
+      const data = await polyFetchMarkets(params);
       if (append) {
-        setMarkets(prev => [...prev, ...parsed]);
+        setMarkets(prev => [...prev, ...data.markets]);
       } else {
-        setMarkets(parsed);
+        setMarkets(data.markets);
       }
-      setCursor(data.next_cursor || null);
-      setHasMore(!!data.next_cursor);
+      setCursor(data.cursor);
+      setHasMore(data.hasMore);
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [category, filterStatus]);
 
   useEffect(() => {
     setCursor(null);
     setMarkets([]);
     fetchMarkets(null, sort, false);
-  }, [sort, fetchMarkets]);
-
-  const filteredMarkets = useMemo(() => {
-    const cat = CATEGORIES.find(c => c.id === category);
-    if (!cat || !cat.keywords) return markets;
-    return markets.filter(m => matchCategory(m, cat.keywords));
-  }, [markets, category]);
+  }, [sort, fetchMarkets, category]);
 
   const searchedMarkets = useMemo(() => {
-    if (!query) return filteredMarkets;
-    const q = query.toLowerCase();
-    return filteredMarkets.filter(m => (m.question || '').toLowerCase().includes(q) || (m.events?.[0]?.title || '').toLowerCase().includes(q));
-  }, [filteredMarkets, query]);
+    let filtered = markets;
+    if (query) {
+      const q = query.toLowerCase();
+      filtered = filtered.filter(m => (m.question || '').toLowerCase().includes(q) || (m.events?.[0]?.title || '').toLowerCase().includes(q));
+    }
+    if (filterStatus === 'active') {
+      filtered = filtered.filter(m => m.status === 'open' || m.status === 'active');
+    } else if (filterStatus === 'closed') {
+      filtered = filtered.filter(m => m.status === 'resolved' || m.status === 'closed' || m.status === 'finalized');
+    }
+    return filtered;
+  }, [markets, query, filterStatus]);
 
   const { featuredMarket, gridMarkets } = useMemo(() => {
     if (searchedMarkets.length === 0) return { featuredMarket: null, gridMarkets: [] };
-    const sorted = [...searchedMarkets].sort((a, b) => (b.volume24hr || 0) - (a.volume24hr || 0));
+    const sorted = sortMarketsByVolume(searchedMarkets);
     return { featuredMarket: sorted[0], gridMarkets: sorted.slice(1) };
   }, [searchedMarkets]);
+
+  useEffect(() => {
+    if (featuredMarket) {
+      fetchTrades(featuredMarket.id, { limit: 50 }).then(data => {
+        setFeaturedTrades(data.trades);
+      }).catch(() => {});
+    }
+  }, [featuredMarket]);
 
   function handleCategorySelect(catId) {
     setCategory(catId);
     setCursor(null);
     setMarkets([]);
-    fetchMarkets(null, sort, false);
   }
 
   function goBack() {
@@ -111,10 +115,10 @@ function AppInner({ toggleTheme, theme }) {
       <>
         <SearchBar query={query} onChange={setQuery} />
         {featuredMarket && (
-          <FeaturedMarket market={featuredMarket} onBet={setBetMarket} _t={_t} lang={lang} />
+          <FeaturedMarket market={featuredMarket} onBet={setBetMarket} _t={_t} lang={lang} trades={featuredTrades} />
         )}
         <Categories categories={CATEGORIES} category={category} onSelect={handleCategorySelect} lang={lang} />
-        <Toolbar _t={_t} sort={sort} onSortChange={e => setSort(e.target.value)} category={category} categories={CATEGORIES} lang={lang} />
+        <Toolbar _t={_t} sort={sort} onSortChange={e => setSort(e.target.value)} filterStatus={filterStatus} onFilterChange={e => setFilterStatus(e.target.value)} category={category} categories={CATEGORIES} lang={lang} />
         <main className="main">
           {error && (
             <div className="error-banner">

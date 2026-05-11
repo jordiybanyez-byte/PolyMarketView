@@ -19,6 +19,7 @@ const translations = {
       markets: 'Markets', sortBy: 'Sort by',
       vol24h: '24h Volume', volume: 'Total Volume',
       liquidity: 'Liquidity', endDate: 'End Date', newest: 'Newest',
+      filter: 'Status', all: 'All', active: 'Active', closed: 'Closed',
     },
     market: { vol: 'vol', ended: 'Ended', today: 'Today', dLeft: 'd left', bet: 'Bet' },
     modal: {
@@ -53,6 +54,7 @@ const translations = {
       markets: 'Mercados', sortBy: 'Ordenar por',
       vol24h: 'Volumen 24h', volume: 'Volumen Total',
       liquidity: 'Liquidez', endDate: 'Fecha Fin', newest: 'M\u00e1s Recientes',
+      filter: 'Estado', all: 'Todos', active: 'Activos', closed: 'Finalizados',
     },
     market: { vol: 'vol', ended: 'Finalizado', today: 'Hoy', dLeft: 'd restantes', bet: 'Apostar' },
     modal: {
@@ -87,6 +89,7 @@ const translations = {
       markets: 'Mercats', sortBy: 'Ordenar per',
       vol24h: 'Volum 24h', volume: 'Volum Total',
       liquidity: 'Liquiditat', endDate: 'Data Fi', newest: 'M\u00e9s Recents',
+      filter: 'Estat', all: 'Tots', active: 'Actius', closed: 'Finalitzats',
     },
     market: { vol: 'vol', ended: 'Finalitzat', today: 'Avui', dLeft: 'd restants', bet: 'Apostar' },
     modal: {

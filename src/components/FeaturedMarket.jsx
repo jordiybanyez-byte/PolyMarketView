@@ -1,7 +1,7 @@
 import FeaturedChart from './FeaturedChart';
 import { formatCurrency, formatPercent, daysLeft } from '../utils/helpers';
 
-export default function FeaturedMarket({ market, onBet, _t, lang }) {
+export default function FeaturedMarket({ market, onBet, _t, lang, trades }) {
   if (!market) return null;
   const prices = market._prices;
   const yesPrice = Number(prices[0]) || 0.5;
@@ -46,7 +46,7 @@ export default function FeaturedMarket({ market, onBet, _t, lang }) {
         </div>
       </div>
       <div className="featured-chart-wrap">
-        <FeaturedChart yesPrice={yesPrice} />
+        <FeaturedChart yesPrice={yesPrice} trades={trades} />
       </div>
     </div>
   );
