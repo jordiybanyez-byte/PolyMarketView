@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback, useMemo, useContext } from 'react';
 import { LocaleContext, t } from './utils/translations';
 import { fetchMarkets as polyFetchMarkets, fetchTrades, getQueryForCategory, sortMarketsByVolume } from './utils/api';
-import { Header, Categories, Toolbar, MarketCard, MarketSkeleton, SearchBar, FeaturedMarket, BetModal } from './components';
+import { SimulatorProvider } from './utils/simulator';
+import { Header, Categories, Toolbar, MarketCard, MarketSkeleton, SearchBar, FeaturedMarket, BetModal, SimulatorPage } from './components';
 import { HomePage, ProfilePage } from './pages';
 import './App.css';
 
@@ -32,6 +33,7 @@ function AppInner({ toggleTheme, theme }) {
   const [prevPage, setPrevPage] = useState('home');
   const [query, setQuery] = useState('');
   const [featuredTrades, setFeaturedTrades] = useState(null);
+  const [simPage, setSimPage] = useState(null);
   const LIMIT = 25;
 
   useEffect(() => {
@@ -146,17 +148,20 @@ function AppInner({ toggleTheme, theme }) {
   }
 
   return (
-    <div className="app">
-      <Header page={page} setPage={setPage} goBack={goBack} lang={lang} setLang={setLang} _t={_t} toggleTheme={toggleTheme} theme={theme} onNavigate={setPage} />
-      {page === 'home' && <HomePage markets={markets} onNavigate={setPage} onCategorySelect={handleCategorySelect} _t={_t} />}
-      {page === 'markets' && renderMarkets()}
-      {page === 'profile' && (
-        <main className="main">
-          <ProfilePage markets={markets} />
-        </main>
-      )}
-      {betMarket && <BetModal market={betMarket} onClose={() => setBetMarket(null)} _t={_t} lang={lang} />}
-    </div>
+    <SimulatorProvider markets={markets}>
+      <div className="app">
+        <Header page={page} setPage={setPage} goBack={goBack} lang={lang} setLang={setLang} _t={_t} toggleTheme={toggleTheme} theme={theme} onNavigate={setPage} onSimulatorOpen={setSimPage} />
+        {page === 'home' && <HomePage markets={markets} onNavigate={setPage} onCategorySelect={handleCategorySelect} _t={_t} />}
+        {page === 'markets' && renderMarkets()}
+        {page === 'profile' && (
+          <main className="main">
+            <ProfilePage markets={markets} />
+          </main>
+        )}
+        {betMarket && <BetModal market={betMarket} onClose={() => setBetMarket(null)} _t={_t} lang={lang} />}
+        {simPage && <SimulatorPage onClose={() => setSimPage(null)} />}
+      </div>
+    </SimulatorProvider>
   );
 }
 

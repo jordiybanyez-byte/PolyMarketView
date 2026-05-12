@@ -1,10 +1,12 @@
+import SimulatorBar from './SimulatorBar';
+
 const LANGUAGES = [
   { code: 'en', label: 'EN' },
   { code: 'es', label: 'ES' },
   { code: 'ca', label: 'CA' },
 ];
 
-export default function Header({ page, setPage, goBack, lang, setLang, _t, toggleTheme, theme, onNavigate }) {
+export default function Header({ page, setPage, goBack, lang, setLang, _t, toggleTheme, theme, onNavigate, onSimulatorOpen }) {
   if (page === 'profile') {
     return (
       <header className="header header-profile">
@@ -30,6 +32,7 @@ export default function Header({ page, setPage, goBack, lang, setLang, _t, toggl
           <h1>{_t('header.title')}</h1>
         </div>
         <div className="header-right">
+          <SimulatorBar onOpen={onSimulatorOpen} />
           <div className="lang-switcher">
             {LANGUAGES.map(l => (
               <button

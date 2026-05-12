@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { formatPercent } from '../utils/helpers';
 import { fetchTrades } from '../utils/api';
+import { useSimulator } from '../utils/simulator';
 
 const RANGES = [
   { key: '30m', label: '30m', ms: 30 * 60 * 1000 },
@@ -101,6 +102,7 @@ export default function BetModal({ market, onClose, _t, lang }) {
   const [txHash, setTxHash] = useState('');
   const [trades, setTrades] = useState(null);
   const [chartLoading, setChartLoading] = useState(true);
+  const { enabled, addPosition } = useSimulator();
 
   useEffect(() => {
     if (market) {
@@ -125,6 +127,16 @@ export default function BetModal({ market, onClose, _t, lang }) {
     const hash = '0x' + Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
     setTxHash(hash);
     setPlaced(true);
+    if (enabled) {
+      addPosition({
+        marketId: market.id,
+        marketQuestion: market.question,
+        side,
+        amount: Number(amount),
+        entryPrice: price,
+        outcome: outcomeLabel,
+      });
+    }
   }
 
   function resetAndClose() {

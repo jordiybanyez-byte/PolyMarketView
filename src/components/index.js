@@ -10,3 +10,7 @@ export { default as BetModal } from './BetModal';
 export { default as PnLChart } from './PnLChart';
 export { default as WalletModal } from './WalletModal';
 export { default as HistoryTable } from './HistoryTable';
+export { default as ResearchPrices } from './ResearchPrices';
+export { default as StockScreener } from './StockScreener';
+export { default as SimulatorBar } from './SimulatorBar';
+export { default as SimulatorPage } from './SimulatorPage';

@@ -886,6 +886,727 @@ body {
   color: var(--text-muted) !important;
 }
 
+/* Simulator */
+.sim-bar {
+  position: relative;
+}
+
+.sim-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.sim-toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-h);
+}
+
+.sim-toggle-btn.sim-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  padding: 4px 8px 4px 12px;
+  gap: 8px;
+}
+
+.sim-porftolio-label {
+  font-size: 10px;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.sim-porftolio-value {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sim-porftolio-value.up, .sim-pnl.up { color: var(--yes); }
+.sim-porftolio-value.down, .sim-pnl.down { color: var(--no); }
+
+.sim-pnl {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sim-chevron {
+  opacity: 0.6;
+  transition: transform 0.2s;
+}
+
+.sim-bar.open .sim-chevron {
+  transform: rotate(180deg);
+}
+
+.sim-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 200px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  z-index: 200;
+  padding: 4px;
+  animation: fadeIn 0.12s ease;
+}
+
+.sim-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-h);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.sim-dropdown-item:hover {
+  background: var(--bg);
+}
+
+.sim-dropdown-item svg {
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.sim-dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 8px;
+}
+
+.sim-dropdown-item.sim-stop {
+  color: var(--no);
+  font-size: 12px;
+}
+
+/* Simulator Page */
+.sim-page {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 90;
+  overflow-y: auto;
+  animation: fadeIn 0.15s ease;
+}
+
+.sim-page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.sim-page-header h2 {
+  margin: 0;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.sim-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 2px;
+  flex: 1;
+}
+
+.sim-tab {
+  flex: 1;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.sim-tab.active {
+  background: var(--bg-card);
+  color: var(--text-h);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.sim-tab:hover:not(.active) {
+  color: var(--text-h);
+}
+
+.sim-page-header .modal-close {
+  flex-shrink: 0;
+}
+
+.sim-tab-content {
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sim-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.sim-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.sim-card-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 6px;
+}
+
+.sim-card-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.sim-card-value.up { color: var(--yes); }
+.sim-card-value.down { color: var(--no); }
+
+.sim-card-sub {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* Performance Chart */
+.sim-chart {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.sim-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.sim-chart-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sim-chart-change {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sim-chart-change.up { color: var(--yes); }
+.sim-chart-change.down { color: var(--no); }
+
+.sim-chart-ranges {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.sim-chart-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.sim-chart-empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+  font-size: 13px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.sim-section-title {
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.sim-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.sim-empty h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+/* Research Prices */
+.res-prices {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.res-section {
+  margin-bottom: 28px;
+}
+
+.res-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: var(--text-h);
+}
+
+.res-section-title svg {
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.res-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  transition: border-color 0.15s;
+}
+
+.res-card:hover {
+  border-color: var(--accent);
+}
+
+.res-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.res-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.res-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.res-card-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.res-card-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.res-card-symbol {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.res-card-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 4px;
+}
+
+.res-card-change {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.res-card-change.up { color: var(--yes); }
+.res-card-change.down { color: var(--no); }
+
+.res-loading {
+  text-align: center;
+  padding: 60px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Stock Screener */
+.stock-screener {
+  margin-top: 24px;
+}
+
+.stock-screener-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stock-screener-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.stock-screener-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stock-screener-loading {
+  color: var(--accent);
+  font-size: 11px;
+}
+
+.stock-screener-empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.stock-screener-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.stock-screener-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 900px;
+}
+
+.stock-screener-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.stock-screener-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.stock-screener-table th.sortable:hover {
+  color: var(--text-h);
+}
+
+.stock-screener-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-h);
+  white-space: nowrap;
+}
+
+.stock-screener-table tr:last-child td {
+  border-bottom: none;
+}
+
+.stock-screener-table tr:hover td {
+  background: var(--bg);
+}
+
+.stock-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 140px;
+}
+
+.stock-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.stock-name {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.stock-symbol {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.stock-price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock-sector {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.strength-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.strength-badge.strong-buy {
+  background: var(--yes);
+  color: #fff;
+}
+
+.strength-badge.buy {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--yes);
+}
+
+.strength-badge.hold {
+  background: rgba(234, 179, 8, 0.15);
+  color: #eab308;
+}
+
+.strength-badge.sell {
+  background: var(--no);
+  color: #fff;
+}
+
+.sim-positions-table {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.sim-positions-header {
+  display: grid;
+  grid-template-columns: 2fr 80px 100px 80px 80px 80px 100px 100px 70px;
+  gap: 0;
+  padding: 10px 14px;
+  background: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.sim-positions-row {
+  display: grid;
+  grid-template-columns: 2fr 80px 100px 80px 80px 80px 100px 100px 70px;
+  gap: 0;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text-h);
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+
+.sim-positions-row:hover {
+  background: var(--bg);
+}
+
+.sim-pos-question {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.sim-pos-side {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.sim-pos-side.yes { color: var(--yes); }
+.sim-pos-side.no { color: var(--no); }
+
+.sim-close-btn {
+  background: var(--no);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.sim-close-btn:hover {
+  opacity: 1;
+}
+
+.sim-pos-time {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sim-start-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  margin-left: auto;
+}
+
+.sim-start-btn:hover {
+  opacity: 0.9;
+}
+
+.sim-learn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.sim-learn-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.sim-learn-card h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text-h);
+}
+
+.sim-learn-card p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.sim-research-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  text-align: left;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sim-research-list li {
+  padding: 8px 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-research-list li::before {
+  content: '\2713';
+  color: var(--yes);
+  margin-right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sim-bar {
+    order: -1;
+  }
+  .sim-summary-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .sim-positions-header,
+  .sim-positions-row {
+    grid-template-columns: 1fr 60px 80px 60px 60px 60px 80px 80px 60px;
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+  .sim-learn-grid {
+    grid-template-columns: 1fr;
+  }
+  .sim-tabs {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .sim-summary-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .markets-grid {

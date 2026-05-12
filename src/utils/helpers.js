@@ -1,9 +1,21 @@
 export function formatCurrency(n) {
   if (!n) return '$0';
   const num = Number(n);
+  if (num >= 1_000_000_000) return '$' + (num / 1_000_000_000).toFixed(2) + 'B';
   if (num >= 1_000_000) return '$' + (num / 1_000_000).toFixed(1) + 'M';
   if (num >= 1_000) return '$' + (num / 1_000).toFixed(1) + 'K';
-  return '$' + num.toLocaleString();
+  if (num >= 1) return '$' + num.toFixed(2);
+  return '$' + num.toFixed(4);
+}
+
+export function formatCompactCurrency(n) {
+  if (!n) return '$0';
+  const num = Number(n);
+  if (num >= 1_000_000_000_000) return '$' + (num / 1_000_000_000_000).toFixed(2) + 'T';
+  if (num >= 1_000_000_000) return '$' + (num / 1_000_000_000).toFixed(2) + 'B';
+  if (num >= 1_000_000) return '$' + (num / 1_000_000).toFixed(1) + 'M';
+  if (num >= 1_000) return '$' + (num / 1_000).toFixed(1) + 'K';
+  return '$' + num.toFixed(2);
 }
 
 export function formatPercent(n) {
